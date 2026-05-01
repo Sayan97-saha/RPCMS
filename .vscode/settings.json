@@ -1,0 +1,11 @@
+{
+  "cucumber.features": [
+    "RPCMS_Automation/Features/**/*.feature"
+  ],
+  "cucumber.glue": [
+    "RPCMS_Automation/StepDefinitions/**/*.cs"
+  ],
+  "files.associations": {
+    "*.feature": "cucumber"
+  }
+}

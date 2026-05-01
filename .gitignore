@@ -1,0 +1,6 @@
+# Build output folders
+**/bin/
+**/obj/
+
+# Explicit .NET 10 target output (includes generated Playwright artifacts)
+**/net10.0/
