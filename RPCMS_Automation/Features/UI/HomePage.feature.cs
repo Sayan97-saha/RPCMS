@@ -119,18 +119,22 @@ namespace RPCMS_Automation.Features.UI
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
         {
-            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/UI/HomePage.feature.ndjson", 3);
+            return new global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages("Features/UI/HomePage.feature.ndjson", 4);
         }
         
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute("Open home page and verify title")]
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Open home page and verify title")]
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "Home page")]
         [global::Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ui")]
-        public async global::System.Threading.Tasks.Task OpenHomePageAndVerifyTitle()
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("https://playwright.dev", "Playwright", "0", null, DisplayName="Open home page and verify title(https://playwright.dev,Playwright,0)")]
+        [global::Microsoft.VisualStudio.TestTools.UnitTesting.DataRowAttribute("https://selenium.dev", "Selenium", "1", null, DisplayName="Open home page and verify title(https://selenium.dev,Selenium,1)")]
+        public async global::System.Threading.Tasks.Task OpenHomePageAndVerifyTitle(string base_Url, string expected_Title, string @__pickleIndex, string[] exampleTags)
         {
-            string[] tagsOfScenario = ((string[])(null));
+            string[] tagsOfScenario = exampleTags;
             global::System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new global::System.Collections.Specialized.OrderedDictionary();
-            string pickleIndex = "0";
+            argumentsOfScenario.Add("base_url", base_Url);
+            argumentsOfScenario.Add("expected_title", expected_Title);
+            string pickleIndex = @__pickleIndex;
             global::Reqnroll.ScenarioInfo scenarioInfo = new global::Reqnroll.ScenarioInfo("Open home page and verify title", null, tagsOfScenario, argumentsOfScenario, featureTags, pickleIndex);
             string[] tagsOfRule = ((string[])(null));
             global::Reqnroll.RuleInfo ruleInfo = null;
@@ -145,10 +149,10 @@ namespace RPCMS_Automation.Features.UI
             {
                 await this.ScenarioStartAsync();
 #line 8
-    await testRunner.GivenAsync("I open the home page", ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
+    await testRunner.GivenAsync(string.Format("I open the home page at \"{0}\"", base_Url), ((string)(null)), ((global::Reqnroll.Table)(null)), "Given ");
 #line hidden
 #line 9
-    await testRunner.ThenAsync("the page title should contain \"Playwright\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
+    await testRunner.ThenAsync(string.Format("the page title should contain \"{0}\"", expected_Title), ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

@@ -24,6 +24,12 @@ public sealed class HomePageSteps
         await _homePage.NavigateAsync().ConfigureAwait(false);
     }
 
+    [Given("I open the home page at {string}")]
+    public async Task GivenIOpenTheHomePageAt(string baseUrl)
+    {
+        await _homePage.NavigateAsync(baseUrl).ConfigureAwait(false);
+    }
+
     [Then("the page title should contain {string}")]
     public async Task ThenThePageTitleShouldContain(string expectedTitlePart)
     {

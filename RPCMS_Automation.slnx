@@ -1,5 +1,3 @@
 <Solution>
-  <Folder Name="/RPCMS_Automation/">
-    <Project Path="RPCMS_Automation/RPCMS_Automation.csproj" />
-  </Folder>
+  <Project Path="RPCMS_Automation/RPCMS_Automation.csproj" />
 </Solution>

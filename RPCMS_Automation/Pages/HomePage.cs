@@ -19,6 +19,11 @@ public sealed class HomePage
         await _page.GotoAsync(_uiSettings.BaseUrl).ConfigureAwait(false);
     }
 
+    public async Task NavigateAsync(string url)
+    {
+        await _page.GotoAsync(url).ConfigureAwait(false);
+    }
+
     public async Task<string> GetTitleAsync()
     {
         return await _page.TitleAsync().ConfigureAwait(false);
